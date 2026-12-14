@@ -3,6 +3,7 @@
 // To mark an item sold:      set  status: "sold"
 // To show a discount:        set  salePrice: 3999   (listPrice is then shown struck out)
 // To remove a discount:      set  salePrice: null
+// razorpay: the item's own Razorpay Buy Now button ID (change its price in Razorpay too)
 // Prices are in rupees, whole numbers, no commas.
 
 window.SHOP = {
@@ -11,12 +12,6 @@ window.SHOP = {
   whatsapp: "919625004604", // country code + number, no + or spaces
   upiQr: "",                // e.g. "images/upi-qr.png" once the QR is ready; empty hides the QR
   upiId: "",                // optional, e.g. "minatocards@ybl"
-  // Razorpay Buy Now buttons. Razorpay allows 5 items per button, so items are split
-  // across two. Each product's "pay" field says which button sells it.
-  razorpay: {
-    A: { id: "pl_UBwPL5nRoDeG8W", title: "Calendar, Full Box, Starter Pack, Mega Tins 1 and 2" },
-    B: { id: "pl_UBwSYBK8K0s3M2", title: "Mega Tin 3 and Booster Tins 1 to 3" }
-  },
   shippingNote: "Shipping charge is confirmed on WhatsApp before you pay.",
   instagram: ""             // optional, e.g. "https://instagram.com/minatocards"
 };
@@ -24,7 +19,7 @@ window.SHOP = {
 window.PRODUCTS = [
   {
     id: "CAL",
-    pay: "A",
+    razorpay: "pl_UBwYznukcjZcM7", // Razorpay Buy Now button for this item
     name: "Festive Countdown Calendar",
     image: "images/countdown-calendar.jpg",
     details: "24 packs of 4 cards, 10 Snow Globe Festive cards, 1 Infinity card, 1 rare base card",
@@ -34,7 +29,7 @@ window.PRODUCTS = [
   },
   {
     id: "BOX",
-    pay: "A",
+    razorpay: "pl_UBwZpzswUNLEoc", // Razorpay Buy Now button for this item
     name: "Full Box",
     image: "images/full-box.jpg",
     details: "Full display box, includes 1 Hero Pack",
@@ -44,7 +39,7 @@ window.PRODUCTS = [
   },
   {
     id: "SP",
-    pay: "A",
+    razorpay: "pl_UBwajOEHLCH8jF", // Razorpay Buy Now button for this item
     name: "Starter Pack",
     image: "images/starter-pack.jpg",
     details: "Binder, play pitch, 3 packs, 20th Anniversary LE, Infinity card, Tactic Combo card",
@@ -54,7 +49,7 @@ window.PRODUCTS = [
   },
   {
     id: "MT1",
-    pay: "A",
+    razorpay: "pl_UBwcJxJc9yjLqL", // Razorpay Buy Now button for this item
     name: "Mega Tin 1: Chart Toppers",
     image: "images/mega-tin-1-chart-toppers.jpg",
     details: "6 packs of 8 cards (48 cards), 4 Greatest Hits LE cards",
@@ -64,7 +59,7 @@ window.PRODUCTS = [
   },
   {
     id: "MT2",
-    pay: "A",
+    razorpay: "pl_UBwd5322hDbI42", // Razorpay Buy Now button for this item
     name: "Mega Tin 2: New Entries",
     image: "images/mega-tin-2-new-entries.jpg",
     details: "6 packs of 8 cards (48 cards), 4 Greatest Hits LE cards",
@@ -74,7 +69,7 @@ window.PRODUCTS = [
   },
   {
     id: "MT3",
-    pay: "B",
+    razorpay: "pl_UBwdnMR7c5KRGT", // Razorpay Buy Now button for this item
     name: "Mega Tin 3: Record Breakers",
     image: "images/mega-tin-3-record-breakers.jpg",
     details: "6 packs of 8 cards (48 cards), 4 Greatest Hits LE cards",
@@ -84,7 +79,7 @@ window.PRODUCTS = [
   },
   {
     id: "BT1",
-    pay: "B",
+    razorpay: "pl_UBwePzFPmG2Kty", // Razorpay Buy Now button for this item
     name: "Booster Tin 1: Strike Team",
     image: "images/booster-tin-1-strike-team.jpg",
     details: "32 cards, 4 Age of Heroes LE cards",
@@ -94,7 +89,7 @@ window.PRODUCTS = [
   },
   {
     id: "BT2",
-    pay: "B",
+    razorpay: "pl_UBwf2Sjzpu4uiO", // Razorpay Buy Now button for this item
     name: "Booster Tin 2: Anime Athletes",
     image: "images/booster-tin-2-anime-athletes.jpg",
     details: "32 cards, 4 Age of Heroes LE cards",
@@ -104,7 +99,7 @@ window.PRODUCTS = [
   },
   {
     id: "BT3",
-    pay: "B",
+    razorpay: "pl_UBwfhFKRHhMs1r", // Razorpay Buy Now button for this item
     name: "Booster Tin 3: Pixel Power",
     image: "images/booster-tin-3-pixel-power.jpg",
     details: "32 cards, 4 Age of Heroes LE cards",

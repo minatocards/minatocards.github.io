@@ -12,7 +12,7 @@ window.SHOP = {
   whatsapp: "919625004604", // country code + number, no + or spaces
   upiQr: "",                // e.g. "images/upi-qr.png" once the QR is ready; empty hides the QR
   upiId: "",                // optional, e.g. "minatocards@ybl"
-  shippingNote: "Shipping charge is confirmed on WhatsApp before you pay.",
+  shippingNote: "Free shipping across India by Speed Post, with tracking.",
   instagram: ""             // optional, e.g. "https://instagram.com/minatocards"
 };
 

@@ -38,6 +38,16 @@
   .price s { color: var(--muted); font-weight: 400; font-size: .95rem; margin-left: 6px; }
   .price .now { color: var(--sale); }
   .btn { display: block; text-align: center; padding: 10px; border-radius: 8px; background: var(--wa); color: #fff; text-decoration: none; font-weight: 600; }
+  .btn.pay { background: var(--accent); margin-bottom: 8px; }
+  .btn.ghost { background: #fff; color: var(--wa); border: 1.5px solid var(--wa); padding: 8px; }
+  .rzp { background: var(--card); border-radius: 12px; padding: 20px; margin-top: 24px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  .rzp h2 { margin: 0 0 6px; font-size: 1.15rem; }
+  .rzp > p { margin: 0 0 14px; color: var(--muted); font-size: .92rem; }
+  .rzp-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .rzp-group { border: 1px solid #e3e6ee; border-radius: 10px; padding: 14px; scroll-margin-top: 16px; }
+  .rzp-group.flash { outline: 3px solid var(--accent); }
+  .rzp-group h3 { margin: 0 0 4px; font-size: 1rem; }
+  .rzp-group ul { margin: 0 0 12px; padding-left: 18px; color: var(--muted); font-size: .88rem; }
   .btn.disabled { background: #d5d8e0; color: #6b7080; pointer-events: none; }
   .pay { background: var(--card); border-radius: 12px; padding: 20px; margin-top: 24px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
   .pay img { width: 220px; max-width: 80%; margin: 10px auto; display: block; }
@@ -56,14 +66,20 @@
   <section class="how">
     <h2>How to order</h2>
     <ol>
-      <li>Tap <strong>Buy on WhatsApp</strong> under the item you want.</li>
-      <li>I'll confirm it's available and share the total with shipping.</li>
-      <li>Pay by UPI, send your address, and I ship by Speed Post with tracking.</li>
+      <li>Tap <strong>Buy now</strong> under the item you want.</li>
+      <li>In the secure Razorpay form, choose the item, enter your name and address, and pay by UPI or card.</li>
+      <li>I ship by Speed Post with tracking. Questions first? Tap <strong>Ask on WhatsApp</strong>.</li>
     </ol>
     <p class="note" id="shipping-note"></p>
   </section>
 
   <section class="grid" id="products" aria-label="Products"></section>
+
+  <section class="rzp" id="buy" hidden>
+    <h2>Buy now</h2>
+    <p>Secure checkout by Razorpay. Each item can only be bought once, so if an item can't be selected, it has just sold.</p>
+    <div class="rzp-groups" id="rzp-groups"></div>
+  </section>
 
   <section class="pay" id="pay" hidden>
     <h2>Pay by UPI</h2>
@@ -135,18 +151,63 @@
       }
       body.appendChild(price);
 
-      var btn = document.createElement("a");
+      var rzp = shop.razorpay && p.pay && shop.razorpay[p.pay];
       if (sold) {
-        btn.className = "btn disabled"; btn.textContent = "Sold out";
+        var off2 = document.createElement("a");
+        off2.className = "btn disabled"; off2.textContent = "Sold out";
+        body.appendChild(off2);
       } else {
-        btn.className = "btn"; btn.textContent = "Buy on WhatsApp";
-        btn.href = waLink("Hi, I'd like to buy " + p.name + " (" + p.id + ") from Minato Cards. Is it available?");
-        btn.target = "_blank"; btn.rel = "noopener";
+        if (rzp) {
+          var buy = document.createElement("a");
+          buy.className = "btn pay"; buy.textContent = "Buy now";
+          buy.href = "#pay-" + p.pay;
+          buy.addEventListener("click", function (e) {
+            e.preventDefault();
+            var box = document.getElementById("pay-" + p.pay);
+            box.scrollIntoView({ behavior: "smooth", block: "start" });
+            box.classList.add("flash");
+            setTimeout(function () { box.classList.remove("flash"); }, 1600);
+          });
+          body.appendChild(buy);
+        }
+        var wa = document.createElement("a");
+        wa.className = rzp ? "btn ghost" : "btn";
+        wa.textContent = rzp ? "Ask on WhatsApp" : "Buy on WhatsApp";
+        wa.href = waLink("Hi, I'm interested in " + p.name + " (" + p.id + ") from Minato Cards.");
+        wa.target = "_blank"; wa.rel = "noopener";
+        body.appendChild(wa);
       }
-      body.appendChild(btn);
       card.appendChild(body);
       grid.appendChild(card);
     });
+
+    if (shop.razorpay) {
+      var groupsEl = document.getElementById("rzp-groups");
+      Object.keys(shop.razorpay).forEach(function (key) {
+        var g = shop.razorpay[key];
+        var groupItems = items.filter(function (p) { return p.pay === key; });
+        if (!groupItems.some(function (p) { return p.status !== "sold"; })) return;
+        var box = document.createElement("div");
+        box.className = "rzp-group"; box.id = "pay-" + key;
+        var h = document.createElement("h3"); h.textContent = g.title; box.appendChild(h);
+        var ul = document.createElement("ul");
+        groupItems.forEach(function (p) {
+          var li = document.createElement("li");
+          li.textContent = p.name + (p.status === "sold" ? " (sold)" : "");
+          ul.appendChild(li);
+        });
+        box.appendChild(ul);
+        var form = document.createElement("form");
+        var sc = document.createElement("script");
+        sc.src = "https://checkout.razorpay.com/v1/payment-button.js";
+        sc.setAttribute("data-payment_button_id", g.id);
+        sc.async = true;
+        form.appendChild(sc);
+        box.appendChild(form);
+        groupsEl.appendChild(box);
+      });
+      document.getElementById("buy").hidden = false;
+    }
 
     if (shop.upiQr) {
       document.getElementById("pay").hidden = false;

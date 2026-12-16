@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Landed · Sealed Match Attax 2026/27 in India</title>
-<meta name="description" content="Sealed Match Attax 2026/27 tins, packs and boxes. Free Speed Post shipping across India, secure UPI checkout.">
-<meta property="og:title" content="Landed · Sealed Match Attax 2026/27 in India">
-<meta property="og:description" content="Sealed tins, packs and boxes. Free shipping across India.">
+<title>Landed · Trading Cards India</title>
+<meta name="description" content="Genuine trading cards already in India: sealed packs, tins and boxes. Free Speed Post shipping, secure UPI checkout.">
+<meta property="og:title" content="Landed · Trading Cards India">
+<meta property="og:description" content="Real cards. Real receipts. Already in India. Free shipping.">
 <meta property="og:image" content="https://minatocards.github.io/images/mega-tin-1-chart-toppers.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -73,6 +73,8 @@
   h2.title { font-family: var(--display); font-weight: 800; font-size: clamp(1.8rem, 3.4vw, 2.5rem); letter-spacing: -.02em; line-height: 1.1; margin: 0; }
   .sub { color: var(--muted); margin: 6px 0 0; }
   .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filters { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+  @media (max-width: 880px) { .filters { align-items: flex-start; } }
   .chip { font: inherit; font-weight: 600; font-size: .9rem; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; transition: all .15s; }
   .chip:hover { border-color: #c9c3b4; }
   .chip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
@@ -161,11 +163,11 @@
 <section class="hero">
   <div class="wrap">
     <div>
-      <span class="eyebrow">Match Attax 2026/27 · 20th Anniversary</span>
-      <h1>Sealed tins, packs &amp; boxes. <em>Ready to rip.</em></h1>
+      <span class="eyebrow" id="eyebrow">Trading Cards India</span>
+      <h1>Trading cards, <em>landed in India.</em></h1>
       <p class="lead" id="tagline"></p>
       <div class="hero-actions">
-        <a class="cta gold" href="#shop">Shop the drop →</a>
+        <a class="cta gold" href="#shop">Shop now →</a>
         <a class="cta line" id="hero-wa" target="_blank" rel="noopener"><svg class="wa-ico"><use href="#wa"/></svg>Ask a question</a>
       </div>
     </div>
@@ -186,10 +188,10 @@
   <section class="shop wrap" id="shop">
     <div class="shop-head">
       <div>
-        <h2 class="title">The collection</h2>
+        <h2 class="title">In stock now</h2>
         <p class="sub" id="count"></p>
       </div>
-      <div class="chips" id="chips" role="group" aria-label="Filter products"></div>
+      <div class="filters" id="filters"></div>
     </div>
     <div class="grid" id="products" aria-label="Products"></div>
   </section>
@@ -225,7 +227,7 @@
   </div>
 </footer>
 
-<script src="products.js?v=2"></script>
+<script src="products.js?v=3"></script>
 <script>
   (function () {
     var shop = window.SHOP, items = window.PRODUCTS;
@@ -245,16 +247,15 @@
       var use = document.createElementNS(ns, "use"); use.setAttribute("href", "#wa");
       svg.appendChild(use); return svg;
     };
-    // Category comes from the product id: MT/BT are tins, the rest are boxes and packs.
-    var category = function (p) {
-      if (p.category) return p.category;
-      return /^(MT|BT)/.test(p.id) ? "Tins" : "Boxes & packs";
-    };
-    // "Mega Tin 1: Chart Toppers" shows as a small "Mega Tin 1" over "Chart Toppers".
-    var splitName = function (name) {
-      var i = name.indexOf(": ");
-      return i < 0 ? [null, name] : [name.slice(0, i), name.slice(i + 2)];
-    };
+    // Filters are built from these product fields, in this order. A filter row only
+    // shows when its field has more than one value, so new games and series appear
+    // automatically.
+    var FILTERS = [
+      { key: "game",   label: "Game" },
+      { key: "series", label: "Series" },
+      { key: "type",   label: "Type" }
+    ];
+    var typeName = function (t) { return t === "Box" ? "Boxes" : t + "s"; };
 
     document.getElementById("shop-name").textContent = shop.name;
     document.getElementById("tagline").textContent = shop.tagline;
@@ -262,17 +263,25 @@
     var hello = waLink("Hi " + shop.name + ", I have a question.");
     ["top-wa", "hero-wa", "foot-wa"].forEach(function (id) { document.getElementById(id).href = hello; });
 
-    // Hero: fan out three available product photos.
+    // Hero: fan out three product photos (shop.featured first, then any available).
+    var avail = items.filter(function (p) { return p.status !== "sold"; });
+    var byId = function (id) { return avail.filter(function (p) { return p.id === id; })[0]; };
+    var fanItems = (shop.featured || []).map(byId).filter(Boolean);
+    avail.forEach(function (p) { if (fanItems.length < 3 && fanItems.indexOf(p) < 0) fanItems.push(p); });
     var fan = document.getElementById("fan");
-    var pick = ["MT1", "CAL", "BT2"];
-    pick.map(function (id) { return items.filter(function (p) { return p.id === id; })[0]; })
-      .filter(Boolean).forEach(function (p) {
-        var img = el("img"); img.src = p.image; img.alt = ""; fan.appendChild(img);
-      });
+    fanItems.slice(0, 3).forEach(function (p) {
+      var img = el("img"); img.src = p.image; img.alt = ""; fan.appendChild(img);
+    });
 
-    var available = items.filter(function (p) { return p.status !== "sold"; }).length;
+    // Eyebrow: the series currently in stock.
+    var liveSeries = [];
+    avail.forEach(function (p) { if (p.series && liveSeries.indexOf(p.series) < 0) liveSeries.push(p.series); });
+    if (liveSeries.length) {
+      document.getElementById("eyebrow").textContent = "Now in stock: " + liveSeries.slice(0, 3).join(" · ");
+    }
+
     document.getElementById("count").textContent =
-      available + " of " + items.length + " items available · one of each";
+      avail.length + " of " + items.length + " items available";
 
     var grid = document.getElementById("products");
     var cards = [];
@@ -281,15 +290,14 @@
     }).forEach(function (p) {
       var sold = p.status === "sold";
       var onSale = p.salePrice && p.salePrice < p.listPrice;
-      var cat = category(p);
 
       var card = el("article", "card" + (sold ? " is-sold" : ""));
-      card.dataset.cat = cat;
+      FILTERS.forEach(function (f) { card.dataset[f.key] = p[f.key] || ""; });
 
       var stage = el("div", "stage");
       var img = el("img"); img.src = p.image; img.alt = p.name; img.loading = "lazy";
       stage.appendChild(img);
-      stage.appendChild(el("span", "tag", cat === "Tins" ? "Tin" : (p.id === "BOX" ? "Box" : p.id === "CAL" ? "Calendar" : "Pack")));
+      if (p.type) stage.appendChild(el("span", "tag", p.type));
       if (onSale && !sold) {
         stage.appendChild(el("span", "save", "-" + Math.round((1 - p.salePrice / p.listPrice) * 100) + "%"));
       }
@@ -297,10 +305,9 @@
       card.appendChild(stage);
 
       var body = el("div", "body");
-      var parts = splitName(p.name);
       var h = el("h3");
-      if (parts[0]) h.appendChild(el("small", null, parts[0]));
-      h.appendChild(document.createTextNode(parts[1]));
+      if (p.series) h.appendChild(el("small", null, p.series));
+      h.appendChild(document.createTextNode(p.name));
       body.appendChild(h);
       body.appendChild(el("p", "details", p.details));
 
@@ -341,21 +348,33 @@
       cards.push(card);
     });
 
-    // Filter chips
-    var chipsEl = document.getElementById("chips");
-    var cats = ["All"];
-    items.forEach(function (p) { var c = category(p); if (cats.indexOf(c) < 0) cats.push(c); });
-    var chips = cats.map(function (c) {
-      var n = c === "All" ? items.length : items.filter(function (p) { return category(p) === c; }).length;
-      var b = el("button", "chip", c); b.type = "button";
-      b.appendChild(el("span", "n", String(n)));
-      b.setAttribute("aria-pressed", c === "All" ? "true" : "false");
-      b.addEventListener("click", function () {
-        chips.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-        cards.forEach(function (card) { card.hidden = !(c === "All" || card.dataset.cat === c); });
+    // Filter rows: one per field with more than one value; rows combine (AND).
+    var active = {};
+    var filtersEl = document.getElementById("filters");
+    var apply = function () {
+      cards.forEach(function (card) {
+        card.hidden = FILTERS.some(function (f) { return active[f.key] && card.dataset[f.key] !== active[f.key]; });
       });
-      chipsEl.appendChild(b);
-      return b;
+    };
+    FILTERS.forEach(function (f) {
+      var values = [];
+      items.forEach(function (p) { if (p[f.key] && values.indexOf(p[f.key]) < 0) values.push(p[f.key]); });
+      if (values.length < 2) return;
+      var row = el("div", "chips"); row.setAttribute("role", "group"); row.setAttribute("aria-label", "Filter by " + f.label.toLowerCase());
+      var chips = [null].concat(values).map(function (v) {
+        var n = v === null ? items.length : items.filter(function (p) { return p[f.key] === v; }).length;
+        var label = v === null ? "All" : (f.key === "type" ? typeName(v) : v);
+        var b = el("button", "chip", label); b.type = "button";
+        b.appendChild(el("span", "n", String(n)));
+        b.setAttribute("aria-pressed", v === null ? "true" : "false");
+        b.addEventListener("click", function () {
+          chips.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+          active[f.key] = v; apply();
+        });
+        row.appendChild(b);
+        return b;
+      });
+      filtersEl.appendChild(row);
     });
 
     if (shop.upiQr) {

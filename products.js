@@ -7,13 +7,13 @@
 // Prices are in rupees, whole numbers, no commas.
 
 window.SHOP = {
-  name: "Minato Cards",
-  tagline: "Brand new, factory sealed Match Attax from the 20th anniversary season. One of each, shipped free across India.",
+  name: "Landed",
+  tagline: "Real cards. Real receipts. Already in India. Brand new, factory sealed Match Attax 2026/27, one of each, shipped free.",
   whatsapp: "919625004604", // country code + number, no + or spaces
   upiQr: "",                // e.g. "images/upi-qr.png" once the QR is ready; empty hides the QR
   upiId: "",                // optional, e.g. "minatocards@ybl"
   shippingNote: "Speed Post with tracking, all India",
-  instagram: ""             // optional, e.g. "https://instagram.com/minatocards"
+  instagram: "https://www.instagram.com/landedcards/"
 };
 
 window.PRODUCTS = [

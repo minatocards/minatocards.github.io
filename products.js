@@ -5,6 +5,7 @@
 // To remove a discount:      set  salePrice: null
 // razorpay: the item's own Razorpay Buy Now button ID (change its price in Razorpay too)
 // Prices are in rupees, whole numbers, no commas.
+// After editing this file, bump the ?v= number on products.js in index.html so browsers reload it.
 
 window.SHOP = {
   name: "Landed",

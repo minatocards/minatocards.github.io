@@ -8,11 +8,11 @@
 
 window.SHOP = {
   name: "Minato Cards",
-  tagline: "Sealed Match Attax 2026/27 · UPI payment · Speed Post across India",
+  tagline: "Brand new, factory sealed Match Attax from the 20th anniversary season. One of each, shipped free across India.",
   whatsapp: "919625004604", // country code + number, no + or spaces
   upiQr: "",                // e.g. "images/upi-qr.png" once the QR is ready; empty hides the QR
   upiId: "",                // optional, e.g. "minatocards@ybl"
-  shippingNote: "Free shipping across India by Speed Post, with tracking.",
+  shippingNote: "Speed Post with tracking, all India",
   instagram: ""             // optional, e.g. "https://instagram.com/minatocards"
 };
 

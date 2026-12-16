@@ -4,72 +4,203 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Minato Cards · Sealed Match Attax 2026/27</title>
-<meta name="description" content="Sealed Match Attax 2026/27 tins, packs and boxes. UPI payment, Speed Post shipping across India.">
+<meta name="description" content="Sealed Match Attax 2026/27 tins, packs and boxes. Free Speed Post shipping across India, secure UPI checkout.">
 <meta property="og:title" content="Minato Cards · Sealed Match Attax 2026/27">
-<meta property="og:description" content="Sealed tins, packs and boxes. UPI payment, Speed Post across India.">
+<meta property="og:description" content="Sealed tins, packs and boxes. Free shipping across India.">
 <meta property="og:image" content="https://minatocards.github.io/images/mega-tin-1-chart-toppers.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f6f7fb; --card: #fff; --ink: #14172b; --muted: #5d6275;
-    --accent: #1b3a8f; --ok: #137a3f; --sold: #8a8f9c; --sale: #c2261b; --wa: #1fa855;
+    --ink: #0c0f1d; --ink-2: #161a2e; --paper: #f4f1ea; --card: #ffffff;
+    --text: #15182a; --muted: #636878; --line: #e6e2d8;
+    --gold: #e9b949; --gold-2: #f6d77e; --sale: #d7342a; --ok: #1d8a4e; --wa: #1fa855;
+    --radius: 18px;
+    --display: "Bricolage Grotesque", system-ui, sans-serif;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.45; }
-  header { background: var(--accent); color: #fff; padding: 28px 20px 24px; text-align: center; }
-  header h1 { margin: 0 0 6px; font-size: 2rem; letter-spacing: .5px; }
-  header p { margin: 0; opacity: .9; }
-  main { max-width: 1100px; margin: 0 auto; padding: 20px 16px 40px; }
-  .how { background: var(--card); border-radius: 12px; padding: 16px 20px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
-  .how h2 { margin: 0 0 8px; font-size: 1.1rem; }
-  .how ol { margin: 0; padding-left: 20px; }
-  .how .note { margin: 8px 0 0; color: var(--muted); font-size: .9rem; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
-  .card { background: var(--card); border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.08); display: flex; flex-direction: column; }
-  .card .img { position: relative; background: #eceef3; aspect-ratio: 3 / 4; }
-  .card img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .badge { position: absolute; top: 10px; left: 10px; padding: 4px 10px; border-radius: 999px; font-size: .8rem; font-weight: 600; color: #fff; background: var(--ok); }
-  .badge.sold { background: var(--sold); }
-  .badge.off { left: auto; right: 10px; background: var(--sale); }
-  .card.is-sold img { filter: grayscale(1); opacity: .55; }
-  .body { padding: 12px 14px 14px; display: flex; flex-direction: column; flex: 1; }
-  .body h3 { margin: 0 0 4px; font-size: 1.02rem; }
-  .details { margin: 0 0 10px; color: var(--muted); font-size: .86rem; flex: 1; }
-  .price { margin: 0 0 12px; font-size: 1.25rem; font-weight: 700; }
-  .price s { color: var(--muted); font-weight: 400; font-size: .95rem; margin-left: 6px; }
-  .price .now { color: var(--sale); }
-  .btn { display: block; text-align: center; padding: 10px; border-radius: 8px; background: var(--wa); color: #fff; text-decoration: none; font-weight: 600; }
-  .btn.pay { background: var(--accent); margin-bottom: 8px; }
-  .rzp-form { margin: 0 0 8px; min-height: 44px; }
-  .btn.ghost { background: #fff; color: var(--wa); border: 1.5px solid var(--wa); padding: 8px; }
-  .btn.disabled { background: #d5d8e0; color: #6b7080; pointer-events: none; }
-  .pay { background: var(--card); border-radius: 12px; padding: 20px; margin-top: 24px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: var(--sans); background: var(--paper); color: var(--text); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+  /* Top bar */
+  .top { position: sticky; top: 0; z-index: 10; background: rgba(12,15,29,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,.06); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 62px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-family: var(--display); font-weight: 800; font-size: 1.2rem; letter-spacing: -.01em; }
+  .mark { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; background: linear-gradient(135deg, var(--gold-2), var(--gold)); color: var(--ink); font-size: 1rem; transform: rotate(-6deg); box-shadow: 0 4px 14px rgba(233,185,73,.35); }
+  .top-cta { display: inline-flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; font-weight: 600; font-size: .9rem; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); transition: background .2s; }
+  .top-cta:hover { background: rgba(255,255,255,.08); }
+  .wa-ico { width: 16px; height: 16px; fill: currentColor; flex: none; }
+
+  /* Hero */
+  .hero { position: relative; overflow: hidden; background: var(--ink); color: #fff; padding: 64px 0 120px; }
+  .hero::before { content: ""; position: absolute; inset: 0; background:
+      radial-gradient(600px 320px at 85% 10%, rgba(233,185,73,.22), transparent 70%),
+      radial-gradient(520px 300px at 10% 100%, rgba(76,104,255,.25), transparent 70%); }
+  .hero::after { content: ""; position: absolute; inset: 0; opacity: .07; background-image: linear-gradient(rgba(255,255,255,.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.6) 1px, transparent 1px); background-size: 44px 44px; mask-image: linear-gradient(to bottom, #000, transparent 85%); -webkit-mask-image: linear-gradient(to bottom, #000, transparent 85%); }
+  .hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-2); background: rgba(233,185,73,.1); border: 1px solid rgba(233,185,73,.3); padding: 6px 12px; border-radius: 999px; }
+  .hero h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2.4rem, 5.6vw, 4.3rem); line-height: 1.02; letter-spacing: -.03em; margin: 18px 0 16px; }
+  .hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--gold-2), var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p.lead { font-size: 1.1rem; color: rgba(255,255,255,.72); max-width: 520px; margin: 0 0 28px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .cta { display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 12px; font-weight: 600; text-decoration: none; transition: transform .15s, box-shadow .2s; }
+  .cta.gold { background: linear-gradient(135deg, var(--gold-2), var(--gold)); color: var(--ink); box-shadow: 0 10px 30px rgba(233,185,73,.3); }
+  .cta.line { color: #fff; border: 1px solid rgba(255,255,255,.22); }
+  .cta:hover { transform: translateY(-2px); }
+  .fan { position: relative; height: 360px; }
+  .fan img { position: absolute; width: 46%; aspect-ratio: 3/4; object-fit: cover; border-radius: 16px; border: 3px solid rgba(255,255,255,.9); box-shadow: 0 24px 50px rgba(0,0,0,.5); }
+  .fan img:nth-child(1) { left: 2%;  top: 34px; transform: rotate(-11deg); }
+  .fan img:nth-child(2) { left: 27%; top: 0;    transform: rotate(0deg); z-index: 2; }
+  .fan img:nth-child(3) { left: 52%; top: 34px; transform: rotate(11deg); }
+
+  /* Trust strip */
+  .trust { position: relative; z-index: 2; margin-top: -64px; }
+  .trust ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--card); border-radius: var(--radius); box-shadow: 0 20px 50px rgba(12,15,29,.12); overflow: hidden; }
+  .trust li { padding: 20px 22px; display: flex; gap: 12px; align-items: flex-start; border-right: 1px solid var(--line); }
+  .trust li:last-child { border-right: 0; }
+  .trust .ic { flex: none; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: #fbf3dc; font-size: 1.1rem; }
+  .trust b { display: block; font-size: .95rem; }
+  .trust span { color: var(--muted); font-size: .84rem; }
+
+  /* Shop */
+  .shop { padding: 64px 0 24px; }
+  .shop-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; }
+  h2.title { font-family: var(--display); font-weight: 800; font-size: clamp(1.8rem, 3.4vw, 2.5rem); letter-spacing: -.02em; line-height: 1.1; margin: 0; }
+  .sub { color: var(--muted); margin: 6px 0 0; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip { font: inherit; font-weight: 600; font-size: .9rem; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; transition: all .15s; }
+  .chip:hover { border-color: #c9c3b4; }
+  .chip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .chip .n { opacity: .55; margin-left: 4px; font-weight: 500; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  @media (max-width: 880px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  .card { background: var(--card); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; border: 1px solid var(--line); transition: transform .2s, box-shadow .2s; }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(12,15,29,.1); }
+  .stage { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #eceae3; }
+  .stage img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
+  .card:hover .stage img { transform: scale(1.04); }
+  .tag { position: absolute; top: 12px; left: 12px; font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; background: rgba(12,15,29,.78); color: #fff; backdrop-filter: blur(6px); }
+  .save { position: absolute; top: 12px; right: 12px; font-size: .78rem; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: var(--sale); color: #fff; }
+  .soldflag { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(244,241,234,.55); }
+  .soldflag span { font-family: var(--display); font-weight: 800; font-size: 1.4rem; letter-spacing: .1em; text-transform: uppercase; padding: 8px 18px; border: 3px solid var(--text); border-radius: 10px; transform: rotate(-8deg); background: rgba(255,255,255,.8); }
+  .card.is-sold .stage img { filter: grayscale(1); }
+  .body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
+  .body h3 { font-family: var(--display); font-weight: 600; font-size: 1.15rem; letter-spacing: -.01em; line-height: 1.2; margin: 0 0 6px; }
+  .body h3 small { display: block; font-family: var(--sans); font-size: .8rem; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-bottom: 2px; }
+  .details { margin: 0 0 14px; color: var(--muted); font-size: .86rem; flex: 1; }
+  .price { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin: 0 0 14px; }
+  .price .now { font-family: var(--display); font-weight: 800; font-size: 1.55rem; letter-spacing: -.02em; }
+  .price s { color: var(--muted); font-size: .95rem; }
+  .price .you { font-size: .78rem; font-weight: 600; color: var(--ok); background: #e6f4ec; padding: 2px 8px; border-radius: 6px; }
+  .actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .rzp-form { margin: 0; min-height: 40px; }
+  .ask { display: inline-flex; align-items: center; gap: 6px; font-size: .88rem; font-weight: 600; color: var(--wa); text-decoration: none; padding: 9px 12px; border-radius: 10px; border: 1px solid #cdebd8; background: #f2fbf5; }
+  .ask:hover { background: #e4f6ea; }
+  .btn-off { display: block; width: 100%; text-align: center; padding: 11px; border-radius: 10px; background: #ebe8e0; color: #8b8f9b; font-weight: 600; }
+  .empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 40px 0; }
+
+  /* Steps */
+  .steps { padding: 56px 0; }
+  .steps ol { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: s; }
+  .steps li { counter-increment: s; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .steps li::before { content: counter(s, decimal-leading-zero); display: block; font-family: var(--display); font-weight: 800; font-size: 2rem; color: var(--gold); line-height: 1; margin-bottom: 12px; }
+  .steps b { display: block; font-size: 1.02rem; margin-bottom: 4px; }
+  .steps span { color: var(--muted); font-size: .92rem; }
+
+  .pay { background: var(--card); border-radius: var(--radius); padding: 24px; margin: 0 0 40px; text-align: center; border: 1px solid var(--line); }
   .pay img { width: 220px; max-width: 80%; margin: 10px auto; display: block; }
-  .pay p { margin: 6px 0; }
-  footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 0 16px 30px; }
-  footer a { color: var(--accent); }
+
+  /* Footer */
+  footer { background: var(--ink); color: rgba(255,255,255,.7); padding: 48px 0 36px; }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+  footer h2 { font-family: var(--display); color: #fff; font-weight: 800; font-size: 1.6rem; letter-spacing: -.02em; margin: 0 0 6px; }
+  footer p { margin: 0; }
+  footer .fine { width: 100%; border-top: 1px solid rgba(255,255,255,.1); margin-top: 28px; padding-top: 18px; font-size: .82rem; color: rgba(255,255,255,.45); }
+  footer .links a { color: #fff; margin-left: 14px; }
+
+  @media (max-width: 880px) {
+    .hero { padding: 40px 0 100px; }
+    .hero .wrap { grid-template-columns: 1fr; }
+    .fan { height: 250px; max-width: 420px; }
+    .trust ul { grid-template-columns: 1fr 1fr; }
+    .trust li:nth-child(2) { border-right: 0; }
+    .trust li:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    .steps ol { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .wrap { padding: 0 16px; }
+    .top-cta .lbl { display: none; }
+    .trust li { padding: 14px; flex-direction: column; gap: 8px; }
+    .hero { padding-bottom: 84px; }
+    .fan { height: 270px; margin: 0 auto; width: 100%; }
+    .grid { grid-template-columns: 1fr; gap: 16px; }
+    .stage { aspect-ratio: 1 / 1; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 </style>
 </head>
 <body>
-<header>
-  <h1 id="shop-name">Minato Cards</h1>
-  <p id="tagline"></p>
-</header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol></svg>
+
+<div class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><span class="mark">★</span><span id="shop-name">Minato Cards</span></a>
+    <a class="top-cta" id="top-wa" target="_blank" rel="noopener"><svg class="wa-ico"><use href="#wa"/></svg><span class="lbl">Chat on WhatsApp</span></a>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Match Attax 2026/27 · 20th Anniversary</span>
+      <h1>Sealed tins, packs &amp; boxes. <em>Ready to rip.</em></h1>
+      <p class="lead" id="tagline"></p>
+      <div class="hero-actions">
+        <a class="cta gold" href="#shop">Shop the drop →</a>
+        <a class="cta line" id="hero-wa" target="_blank" rel="noopener"><svg class="wa-ico"><use href="#wa"/></svg>Ask a question</a>
+      </div>
+    </div>
+    <div class="fan" id="fan" aria-hidden="true"></div>
+  </div>
+</section>
+
+<div class="wrap trust">
+  <ul>
+    <li><span class="ic">📦</span><div><b>Factory sealed</b><span>Brand new, never opened</span></div></li>
+    <li><span class="ic">🚚</span><div><b>Free shipping</b><span id="shipping-note"></span></div></li>
+    <li><span class="ic">🔒</span><div><b>Secure checkout</b><span>UPI or card via Razorpay</span></div></li>
+    <li><span class="ic">💬</span><div><b>Real person</b><span>Questions answered on WhatsApp</span></div></li>
+  </ul>
+</div>
 
 <main>
-  <section class="how">
-    <h2>How to order</h2>
-    <ol>
-      <li>Tap <strong>Buy now</strong> under the item you want.</li>
-      <li>In the secure Razorpay form, enter your name and address, and pay by UPI or card.</li>
-      <li>I ship by Speed Post with tracking. Questions first? Tap <strong>Ask on WhatsApp</strong>.</li>
-    </ol>
-    <p class="note" id="shipping-note"></p>
+  <section class="shop wrap" id="shop">
+    <div class="shop-head">
+      <div>
+        <h2 class="title">The collection</h2>
+        <p class="sub" id="count"></p>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Filter products"></div>
+    </div>
+    <div class="grid" id="products" aria-label="Products"></div>
   </section>
 
-  <section class="grid" id="products" aria-label="Products"></section>
+  <section class="steps wrap" id="how">
+    <h2 class="title">How ordering works</h2>
+    <ol>
+      <li><b>Tap Buy Now</b><span>Pick your item and hit the Buy Now button on its card.</span></li>
+      <li><b>Pay securely</b><span>Enter your name and address in the Razorpay form, then pay by UPI or card.</span></li>
+      <li><b>Track it home</b><span>It ships by India Post Speed Post, and you get the tracking number.</span></li>
+    </ol>
+  </section>
 
-  <section class="pay" id="pay" hidden>
-    <h2>Pay by UPI</h2>
+  <section class="pay wrap" id="pay" hidden>
+    <h2 class="title">Pay by UPI</h2>
     <p>Please pay only after I confirm your item on WhatsApp.</p>
     <img id="upi-qr" alt="UPI QR code for Minato Cards">
     <p id="upi-id"></p>
@@ -77,8 +208,14 @@
 </main>
 
 <footer>
-  <p>All items are brand new and factory sealed.</p>
-  <p id="links"></p>
+  <div class="wrap">
+    <div>
+      <h2>Got a question?</h2>
+      <p>Message me before you buy. I usually reply within a few hours.</p>
+    </div>
+    <a class="cta gold" id="foot-wa" target="_blank" rel="noopener"><svg class="wa-ico"><use href="#wa"/></svg>Chat on WhatsApp</a>
+    <div class="fine">All items are brand new and factory sealed. <span class="links" id="links"></span></div>
+  </div>
 </footer>
 
 <script src="products.js"></script>
@@ -89,80 +226,129 @@
     var waLink = function (text) {
       return "https://wa.me/" + shop.whatsapp + "?text=" + encodeURIComponent(text);
     };
+    var el = function (tag, cls, text) {
+      var n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text != null) n.textContent = text;
+      return n;
+    };
+    var waIcon = function () {
+      var ns = "http://www.w3.org/2000/svg";
+      var svg = document.createElementNS(ns, "svg"); svg.setAttribute("class", "wa-ico");
+      var use = document.createElementNS(ns, "use"); use.setAttribute("href", "#wa");
+      svg.appendChild(use); return svg;
+    };
+    // Category comes from the product id: MT/BT are tins, the rest are boxes and packs.
+    var category = function (p) {
+      if (p.category) return p.category;
+      return /^(MT|BT)/.test(p.id) ? "Tins" : "Boxes & packs";
+    };
+    // "Mega Tin 1: Chart Toppers" shows as a small "Mega Tin 1" over "Chart Toppers".
+    var splitName = function (name) {
+      var i = name.indexOf(": ");
+      return i < 0 ? [null, name] : [name.slice(0, i), name.slice(i + 2)];
+    };
 
     document.getElementById("shop-name").textContent = shop.name;
     document.getElementById("tagline").textContent = shop.tagline;
     document.getElementById("shipping-note").textContent = shop.shippingNote;
+    var hello = waLink("Hi " + shop.name + ", I have a question.");
+    ["top-wa", "hero-wa", "foot-wa"].forEach(function (id) { document.getElementById(id).href = hello; });
+
+    // Hero: fan out three available product photos.
+    var fan = document.getElementById("fan");
+    var pick = ["MT1", "CAL", "BT2"];
+    pick.map(function (id) { return items.filter(function (p) { return p.id === id; })[0]; })
+      .filter(Boolean).forEach(function (p) {
+        var img = el("img"); img.src = p.image; img.alt = ""; fan.appendChild(img);
+      });
+
+    var available = items.filter(function (p) { return p.status !== "sold"; }).length;
+    document.getElementById("count").textContent =
+      available + " of " + items.length + " items available · one of each";
 
     var grid = document.getElementById("products");
-    // Available items first, sold items last, otherwise keep the listed order.
+    var cards = [];
     items.slice().sort(function (a, b) {
       return (a.status === "sold") - (b.status === "sold");
     }).forEach(function (p) {
       var sold = p.status === "sold";
       var onSale = p.salePrice && p.salePrice < p.listPrice;
+      var cat = category(p);
 
-      var card = document.createElement("article");
-      card.className = "card" + (sold ? " is-sold" : "");
+      var card = el("article", "card" + (sold ? " is-sold" : ""));
+      card.dataset.cat = cat;
 
-      var imgWrap = document.createElement("div");
-      imgWrap.className = "img";
-      var img = document.createElement("img");
-      img.src = p.image; img.alt = p.name; img.loading = "lazy";
-      imgWrap.appendChild(img);
-      var badge = document.createElement("span");
-      badge.className = "badge" + (sold ? " sold" : "");
-      badge.textContent = sold ? "Sold" : "Available";
-      imgWrap.appendChild(badge);
+      var stage = el("div", "stage");
+      var img = el("img"); img.src = p.image; img.alt = p.name; img.loading = "lazy";
+      stage.appendChild(img);
+      stage.appendChild(el("span", "tag", cat === "Tins" ? "Tin" : (p.id === "BOX" ? "Box" : p.id === "CAL" ? "Calendar" : "Pack")));
       if (onSale && !sold) {
-        var off = document.createElement("span");
-        off.className = "badge off";
-        off.textContent = Math.round((1 - p.salePrice / p.listPrice) * 100) + "% off";
-        imgWrap.appendChild(off);
+        stage.appendChild(el("span", "save", "-" + Math.round((1 - p.salePrice / p.listPrice) * 100) + "%"));
       }
-      card.appendChild(imgWrap);
+      if (sold) { var f = el("div", "soldflag"); f.appendChild(el("span", null, "Sold")); stage.appendChild(f); }
+      card.appendChild(stage);
 
-      var body = document.createElement("div");
-      body.className = "body";
-      var h = document.createElement("h3"); h.textContent = p.name; body.appendChild(h);
-      var d = document.createElement("p"); d.className = "details"; d.textContent = p.details; body.appendChild(d);
+      var body = el("div", "body");
+      var parts = splitName(p.name);
+      var h = el("h3");
+      if (parts[0]) h.appendChild(el("small", null, parts[0]));
+      h.appendChild(document.createTextNode(parts[1]));
+      body.appendChild(h);
+      body.appendChild(el("p", "details", p.details));
 
-      var price = document.createElement("p");
-      price.className = "price";
+      var price = el("div", "price");
       if (onSale) {
-        var now = document.createElement("span"); now.className = "now"; now.textContent = rupees(p.salePrice);
-        var was = document.createElement("s"); was.textContent = rupees(p.listPrice);
-        price.appendChild(now); price.appendChild(was);
+        price.appendChild(el("span", "now", rupees(p.salePrice)));
+        price.appendChild(el("s", null, rupees(p.listPrice)));
+        price.appendChild(el("span", "you", "Save " + rupees(p.listPrice - p.salePrice)));
       } else {
-        price.textContent = rupees(p.listPrice);
+        price.appendChild(el("span", "now", rupees(p.listPrice)));
       }
       body.appendChild(price);
 
-      var rzp = p.razorpay;
       if (sold) {
-        var off2 = document.createElement("a");
-        off2.className = "btn disabled"; off2.textContent = "Sold out";
-        body.appendChild(off2);
+        body.appendChild(el("span", "btn-off", "Sold out"));
       } else {
-        if (rzp) {
-          var form = document.createElement("form");
-          form.className = "rzp-form";
+        var actions = el("div", "actions");
+        if (p.razorpay) {
+          var form = el("form", "rzp-form");
           var sc = document.createElement("script");
           sc.src = "https://checkout.razorpay.com/v1/payment-button.js";
-          sc.setAttribute("data-payment_button_id", rzp);
+          sc.setAttribute("data-payment_button_id", p.razorpay);
           sc.async = true;
           form.appendChild(sc);
-          body.appendChild(form);
+          actions.appendChild(form);
         }
-        var wa = document.createElement("a");
-        wa.className = rzp ? "btn ghost" : "btn";
-        wa.textContent = rzp ? "Ask on WhatsApp" : "Buy on WhatsApp";
-        wa.href = waLink("Hi, I'm interested in " + p.name + " (" + p.id + ") from Minato Cards.");
+        var wa = el("a", "ask");
+        wa.href = waLink("Hi, I'm interested in " + p.name + " (" + p.id + ") from " + shop.name + ".");
         wa.target = "_blank"; wa.rel = "noopener";
-        body.appendChild(wa);
+        wa.setAttribute("aria-label", "Ask about " + p.name + " on WhatsApp");
+        wa.appendChild(waIcon());
+        wa.appendChild(el("span", "lbl", p.razorpay ? "Ask" : "Buy on WhatsApp"));
+        actions.appendChild(wa);
+        body.appendChild(actions);
       }
       card.appendChild(body);
       grid.appendChild(card);
+      cards.push(card);
+    });
+
+    // Filter chips
+    var chipsEl = document.getElementById("chips");
+    var cats = ["All"];
+    items.forEach(function (p) { var c = category(p); if (cats.indexOf(c) < 0) cats.push(c); });
+    var chips = cats.map(function (c) {
+      var n = c === "All" ? items.length : items.filter(function (p) { return category(p) === c; }).length;
+      var b = el("button", "chip", c); b.type = "button";
+      b.appendChild(el("span", "n", String(n)));
+      b.setAttribute("aria-pressed", c === "All" ? "true" : "false");
+      b.addEventListener("click", function () {
+        chips.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        cards.forEach(function (card) { card.hidden = !(c === "All" || card.dataset.cat === c); });
+      });
+      chipsEl.appendChild(b);
+      return b;
     });
 
     if (shop.upiQr) {
@@ -171,16 +357,10 @@
       if (shop.upiId) document.getElementById("upi-id").textContent = "UPI ID: " + shop.upiId;
     }
 
-    var links = document.getElementById("links");
-    var chat = document.createElement("a");
-    chat.href = waLink("Hi Minato Cards, I have a question.");
-    chat.textContent = "Chat on WhatsApp"; chat.target = "_blank"; chat.rel = "noopener";
-    links.appendChild(chat);
     if (shop.instagram) {
-      links.appendChild(document.createTextNode(" · "));
-      var ig = document.createElement("a");
-      ig.href = shop.instagram; ig.textContent = "Instagram"; ig.target = "_blank"; ig.rel = "noopener";
-      links.appendChild(ig);
+      var ig = el("a", null, "Instagram");
+      ig.href = shop.instagram; ig.target = "_blank"; ig.rel = "noopener";
+      document.getElementById("links").appendChild(ig);
     }
   })();
 </script>

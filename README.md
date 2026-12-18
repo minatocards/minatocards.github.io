@@ -1,4 +1,4 @@
-# Landed (Trading Cards India)
+# Minato Cards
 
 Shop page for sealed Match Attax 2026/27, live at https://minatocards.github.io
 

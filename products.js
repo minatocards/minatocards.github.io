@@ -12,8 +12,8 @@
 // After editing this file, bump the ?v= number on products.js in index.html so browsers reload it.
 
 window.SHOP = {
-  name: "Landed",
-  tagline: "Real cards. Real receipts. Already in India. Genuine sealed packs, tins and boxes, shipped free across India.",
+  name: "Minato Cards",
+  tagline: "Genuine, factory-sealed packs, tins and boxes. Free shipping with tracking.",
   featured: ["MT1", "CAL", "BT2"], // product ids shown in the hero; first available ones are used if these sell
   whatsapp: "919625004604", // country code + number, no + or spaces
   upiQr: "",                // e.g. "images/upi-qr.png" once the QR is ready; empty hides the QR

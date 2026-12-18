@@ -60,7 +60,7 @@ window.PRODUCTS = [
     details: "Binder, play pitch, 3 packs, 20th Anniversary LE, Infinity card, Tactic Combo card",
     listPrice: 4999,
     salePrice: 3999,
-    status: "available"
+    status: "removed" // opened by Aseem 2026-12-18, no longer for sale
   },
   {
     id: "MT1",

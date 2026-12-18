@@ -227,10 +227,10 @@
   </div>
 </footer>
 
-<script src="products.js?v=3"></script>
+<script src="products.js?v=4"></script>
 <script>
   (function () {
-    var shop = window.SHOP, items = window.PRODUCTS;
+    var shop = window.SHOP, items = window.PRODUCTS.filter(function (p) { return p.status !== "removed"; }); // "removed" hides an item entirely
     var rupees = function (n) { return "₹" + Number(n).toLocaleString("en-IN"); };
     var waLink = function (text) {
       return "https://wa.me/" + shop.whatsapp + "?text=" + encodeURIComponent(text);

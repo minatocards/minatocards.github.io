@@ -19,7 +19,7 @@ window.SHOP = {
   upiQr: "",                // e.g. "images/upi-qr.png" once the QR is ready; empty hides the QR
   upiId: "",                // optional, e.g. "minatocards@ybl"
   shippingNote: "Speed Post with tracking, all India",
-  instagram: "https://www.instagram.com/landedcards/"
+  instagram: "" // Instagram links hidden at Aseem's request 2026-12-18; was https://www.instagram.com/landedcards/
 };
 
 window.PRODUCTS = [

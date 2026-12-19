@@ -334,6 +334,16 @@
         body.appendChild(el("span", "btn-off", "Sold out"));
       } else {
         var actions = el("div", "actions");
+        // Google Analytics: one event per click, tagged with the product.
+        var track = function (name) {
+          if (typeof gtag !== "function") return;
+          var value = onSale ? p.salePrice : p.listPrice;
+          gtag("event", name, {
+            currency: "INR",
+            value: value,
+            items: [{ item_id: p.id, item_name: p.name, item_category: p.type || "", price: value, quantity: 1 }]
+          });
+        };
         if (p.razorpay) {
           var form = el("form", "rzp-form");
           var sc = document.createElement("script");
@@ -341,6 +351,7 @@
           sc.setAttribute("data-payment_button_id", p.razorpay);
           sc.async = true;
           form.appendChild(sc);
+          form.addEventListener("click", function () { track("begin_checkout"); }, true);
           actions.appendChild(form);
         }
         var wa = el("a", "ask");
@@ -349,6 +360,7 @@
         wa.setAttribute("aria-label", "Ask about " + p.name + " on WhatsApp");
         wa.appendChild(waIcon());
         wa.appendChild(el("span", "lbl", p.razorpay ? "Ask" : "Buy on WhatsApp"));
+        wa.addEventListener("click", function () { track("whatsapp_click"); });
         actions.appendChild(wa);
         body.appendChild(actions);
       }

@@ -7,13 +7,14 @@
 // To mark an item sold:      set  status: "sold"
 // To show a discount:        set  salePrice: 3999   (listPrice is then shown struck out)
 // To remove a discount:      set  salePrice: null
-// razorpay: the item's own Razorpay Buy Now button ID (change its price in Razorpay too)
+// Buying is by WhatsApp only (Razorpay buttons removed 2026-12-20).
+// listPrice: null shows "Ask for price" (used for singles until prices are set).
 // Prices are in rupees, whole numbers, no commas.
 // After editing this file, bump the ?v= number on products.js in index.html so browsers reload it.
 
 window.SHOP = {
   name: "Minato Cards",
-  tagline: "Genuine, factory-sealed packs, tins and boxes. Free shipping with tracking.",
+  tagline: "Genuine factory-sealed packs, tins and boxes, plus single cards. Free shipping with tracking.",
   featured: ["MT1", "CAL", "BT2"], // product ids shown in the hero; first available ones are used if these sell
   whatsapp: "919625004604", // country code + number, no + or spaces
   upiQr: "",                // e.g. "images/upi-qr.png" once the QR is ready; empty hides the QR
@@ -28,7 +29,6 @@ window.PRODUCTS = [
     game: "Football",
     series: "Match Attax 2026/27",
     type: "Calendar",
-    razorpay: "pl_UBwYznukcjZcM7", // Razorpay Buy Now button for this item
     name: "Festive Countdown Calendar",
     image: "images/countdown-calendar.jpg",
     details: "24 packs of 4 cards, 10 Snow Globe Festive cards, 1 Infinity card, 1 rare base card",
@@ -41,7 +41,6 @@ window.PRODUCTS = [
     game: "Football",
     series: "Match Attax 2026/27",
     type: "Box",
-    razorpay: "pl_UBwZpzswUNLEoc", // Razorpay Buy Now button for this item
     name: "Full Box",
     image: "images/full-box.jpg",
     details: "Full display box, includes 1 Hero Pack",
@@ -54,7 +53,6 @@ window.PRODUCTS = [
     game: "Football",
     series: "Match Attax 2026/27",
     type: "Pack",
-    razorpay: "pl_UBwajOEHLCH8jF", // Razorpay Buy Now button for this item
     name: "Starter Pack",
     image: "images/starter-pack.jpg",
     details: "Binder, play pitch, 3 packs, 20th Anniversary LE, Infinity card, Tactic Combo card",
@@ -67,7 +65,6 @@ window.PRODUCTS = [
     game: "Football",
     series: "Match Attax 2026/27",
     type: "Tin",
-    razorpay: "pl_UBwcJxJc9yjLqL", // Razorpay Buy Now button for this item
     name: "Mega Tin 1: Chart Toppers",
     image: "images/mega-tin-1-chart-toppers.jpg",
     details: "6 packs of 8 cards (48 cards), 4 Greatest Hits LE cards",
@@ -80,7 +77,6 @@ window.PRODUCTS = [
     game: "Football",
     series: "Match Attax 2026/27",
     type: "Tin",
-    razorpay: "pl_UBwd5322hDbI42", // Razorpay Buy Now button for this item
     name: "Mega Tin 2: New Entries",
     image: "images/mega-tin-2-new-entries.jpg",
     details: "6 packs of 8 cards (48 cards), 4 Greatest Hits LE cards",
@@ -93,7 +89,6 @@ window.PRODUCTS = [
     game: "Football",
     series: "Match Attax 2026/27",
     type: "Tin",
-    razorpay: "pl_UBwdnMR7c5KRGT", // Razorpay Buy Now button for this item
     name: "Mega Tin 3: Record Breakers",
     image: "images/mega-tin-3-record-breakers.jpg",
     details: "6 packs of 8 cards (48 cards), 4 Greatest Hits LE cards",
@@ -106,7 +101,6 @@ window.PRODUCTS = [
     game: "Football",
     series: "Match Attax 2026/27",
     type: "Tin",
-    razorpay: "pl_UBwePzFPmG2Kty", // Razorpay Buy Now button for this item
     name: "Booster Tin 1: Strike Team",
     image: "images/booster-tin-1-strike-team.jpg",
     details: "32 cards, 4 Age of Heroes LE cards",
@@ -119,7 +113,6 @@ window.PRODUCTS = [
     game: "Football",
     series: "Match Attax 2026/27",
     type: "Tin",
-    razorpay: "pl_UBwf2Sjzpu4uiO", // Razorpay Buy Now button for this item
     name: "Booster Tin 2: Anime Athletes",
     image: "images/booster-tin-2-anime-athletes.jpg",
     details: "32 cards, 4 Age of Heroes LE cards",
@@ -132,7 +125,6 @@ window.PRODUCTS = [
     game: "Football",
     series: "Match Attax 2026/27",
     type: "Tin",
-    razorpay: "pl_UBwfhFKRHhMs1r", // Razorpay Buy Now button for this item
     name: "Booster Tin 3: Pixel Power",
     image: "images/booster-tin-3-pixel-power.jpg",
     details: "32 cards, 4 Age of Heroes LE cards",
@@ -141,3 +133,37 @@ window.PRODUCTS = [
     status: "available"
   }
 ];
+
+// Single cards (scanned 2026-12-20). card() fills in the shared fields.
+// Set price: e.g. card("S04", ..., 999). Mark sold the same way as above (status).
+function card(id, no, player, team, style, rarity, file, price) {
+  return { id: id, game: "Football", series: "Match Attax 2026/27", type: "Single", single: true,
+    name: player + " " + style, image: "images/singles/" + file + ".jpg",
+    details: "#" + no + " · " + team + " · " + rarity,
+    listPrice: price || null, salePrice: null, status: "available" };
+}
+window.PRODUCTS = window.PRODUCTS.concat([
+  card("S01", "457", "Loïs Openda", "Juventus", "Goaliaths", "Rare", "457-openda"),
+  card("S02", "185", "Nahuel Molina", "Atlético de Madrid", "Man of the Match Wildcard", "Rare", "185-molina"),
+  card("S03", "487", "Gabriel Magalhães", "Arsenal", "Supreme Master", "Rare", "487-gabriel"),
+  card("S04", "9", "Bruno Fernandes", "Manchester United", "Infinity", "Super-Rare", "9-bruno-fernandes"),
+  card("S05", "167", "Nicolas Pépé", "Villarreal", "Man of the Match Wildcard", "Rare", "167-pepe"),
+  card("S06", "33", "Rodri", "Manchester City", "Master", "Rare", "33-rodri"),
+  card("S07", "150", "Rodrygo", "Real Madrid", "Power Play Signature Style", "Rare", "150-rodrygo"),
+  card("S08", "318", "Tomás Araújo", "Benfica", "Teal foil", "Rare", "318-tomas-araujo"),
+  card("S09", "462", "Morgan Rogers", "Aston Villa", "Slick", "Rare", "462-morgan-rogers"),
+  card("S10", "309", "Pepê", "FC Porto", "Teal foil", "Rare", "309-pepe"),
+  card("S11", "224", "Minjae Kim", "FC Bayern München", "Fortress", "Rare", "224-minjae-kim"),
+  card("S12", "347", "Ibrahim Mbaye", "Paris Saint-Germain", "Man of the Match Wildcard", "Rare", "347-ibrahim-mbaye"),
+  card("S13", "468", "Kenan Yildiz", "Juventus", "Slick", "Rare", "468-yildiz"),
+  card("S14", "420", "Odilon Kossounou", "Atalanta", "Power Play Signature Style", "Rare", "420-kossounou"),
+  card("S15", "113", "Rayan", "AFC Bournemouth", "Man of the Match Wildcard", "Rare", "113-rayan"),
+  card("S16", "241", "Maximilian Beier", "Borussia Dortmund", "Goaliaths", "Rare", "241-beier"),
+  card("S17", "365", "Frans Krätzig", "FC Salzburg", "Man of the Match Wildcard", "Rare", "365-kratzig"),
+  card("S18", "96", "Alexander Isak", "Liverpool", "Power Play Signature Style", "Rare", "96-isak"),
+  card("S19", "460", "Viktor Gyökeres", "Arsenal", "Slick", "Rare", "460-gyokeres"),
+  card("S20", "472", "Florian Wirtz", "Liverpool", "Genuine Genius", "Rare", "472-wirtz"),
+  card("S21", "61", "Benjamin Šeško", "Manchester United", "Goaliaths", "Rare", "61-sesko"),
+  card("S22", "225", "Manuel Neuer", "FC Bayern München", "20th Anniversary", "Limited Edition", "225-neuer"),
+  card("S23", "BN 1", "Eberechi Eze", "Arsenal", "Black Nitro", "Limited Edition", "bn1-eze")
+]);

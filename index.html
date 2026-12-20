@@ -110,9 +110,11 @@
   .price s { color: var(--muted); font-size: .95rem; }
   .price .you { font-size: .78rem; font-weight: 600; color: var(--ok); background: #e6f4ec; padding: 2px 8px; border-radius: 6px; }
   .actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .rzp-form { margin: 0; min-height: 40px; }
   .ask { display: inline-flex; align-items: center; gap: 6px; font-size: .88rem; font-weight: 600; color: var(--wa); text-decoration: none; padding: 9px 12px; border-radius: 10px; border: 1px solid #cdebd8; background: #f2fbf5; }
   .ask:hover { background: #e4f6ea; }
+  .stage.single { aspect-ratio: 4 / 5; background: #1d1f24; }
+  .stage.single img { object-fit: contain; padding: 14px; box-sizing: border-box; }
+  .price .now.ask-price { font-size: 1.15rem; }
   .btn-off { display: block; width: 100%; text-align: center; padding: 11px; border-radius: 10px; background: #ebe8e0; color: #8b8f9b; font-weight: 600; }
   .empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 40px 0; }
 
@@ -152,6 +154,7 @@
     .fan { height: 270px; margin: 0 auto; width: 100%; }
     .grid { grid-template-columns: 1fr; gap: 16px; }
     .stage { aspect-ratio: 1 / 1; }
+    .stage.single { aspect-ratio: 4 / 5; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 </style>
@@ -173,7 +176,7 @@
   <div class="wrap">
     <div>
       <span class="eyebrow" id="eyebrow">Minato Cards</span>
-      <h1>Sealed trading cards, <em>ready to ship.</em></h1>
+      <h1>Trading cards, <em>ready to ship.</em></h1>
       <p class="lead" id="tagline"></p>
       <div class="hero-actions">
         <a class="cta gold" href="#shop">Shop now →</a>
@@ -186,9 +189,9 @@
 
 <div class="wrap trust">
   <ul>
-    <li><span class="ic">📦</span><div><b>Factory sealed</b><span>Brand new, never opened</span></div></li>
+    <li><span class="ic">📦</span><div><b>Genuine cards</b><span>Sealed products and real scans of every single</span></div></li>
     <li><span class="ic">🚚</span><div><b>Free shipping</b><span id="shipping-note"></span></div></li>
-    <li><span class="ic">🔒</span><div><b>Secure checkout</b><span>UPI or card via Razorpay</span></div></li>
+    <li><span class="ic">🤝</span><div><b>Order on WhatsApp</b><span>Chat, confirm, then pay by UPI</span></div></li>
     <li><span class="ic">💬</span><div><b>Real person</b><span>Questions answered on WhatsApp</span></div></li>
   </ul>
 </div>
@@ -208,8 +211,8 @@
   <section class="steps wrap" id="how">
     <h2 class="title">How ordering works</h2>
     <ol>
-      <li><b>Tap Buy Now</b><span>Pick your item and hit the Buy Now button on its card.</span></li>
-      <li><b>Pay securely</b><span>Enter your name and address in the Razorpay form, then pay by UPI or card.</span></li>
+      <li><b>Tap Buy on WhatsApp</b><span>Pick your item and tap the WhatsApp button on its card.</span></li>
+      <li><b>Confirm and pay</b><span>I confirm the item and price, then you pay by UPI and send your address.</span></li>
       <li><b>Track it home</b><span>It ships by India Post Speed Post, and you get the tracking number.</span></li>
     </ol>
   </section>
@@ -232,11 +235,11 @@
       <a class="cta line" id="foot-ig" target="_blank" rel="noopener" hidden><svg class="wa-ico"><use href="#ig"/></svg>Follow us on Instagram</a>
       <a class="cta gold" id="foot-wa" target="_blank" rel="noopener"><svg class="wa-ico"><use href="#wa"/></svg>Chat on WhatsApp</a>
     </div>
-    <div class="fine">Minato Cards. All items are brand new and factory sealed. <span class="links" id="links"></span></div>
+    <div class="fine">Minato Cards. Sealed products are brand new and factory sealed. Singles are shown as scanned. <span class="links" id="links"></span></div>
   </div>
 </footer>
 
-<script src="products.js?v=6"></script>
+<script src="products.js?v=7"></script>
 <script>
   (function () {
     var shop = window.SHOP, items = window.PRODUCTS.filter(function (p) { return p.status !== "removed"; }); // "removed" hides an item entirely
@@ -303,7 +306,7 @@
       var card = el("article", "card" + (sold ? " is-sold" : ""));
       FILTERS.forEach(function (f) { card.dataset[f.key] = p[f.key] || ""; });
 
-      var stage = el("div", "stage");
+      var stage = el("div", "stage" + (p.single ? " single" : ""));
       var img = el("img"); img.src = p.image; img.alt = p.name; img.loading = "lazy";
       stage.appendChild(img);
       if (p.type) stage.appendChild(el("span", "tag", p.type));
@@ -321,7 +324,9 @@
       body.appendChild(el("p", "details", p.details));
 
       var price = el("div", "price");
-      if (onSale) {
+      if (!p.listPrice) {
+        price.appendChild(el("span", "now ask-price", "Ask for price"));
+      } else if (onSale) {
         price.appendChild(el("span", "now", rupees(p.salePrice)));
         price.appendChild(el("s", null, rupees(p.listPrice)));
         price.appendChild(el("span", "you", "Save " + rupees(p.listPrice - p.salePrice)));
@@ -346,22 +351,12 @@
             items: [{ item_id: p.id, item_name: p.name, item_category: p.type || "", price: value, quantity: 1 }]
           });
         };
-        if (p.razorpay) {
-          var form = el("form", "rzp-form");
-          var sc = document.createElement("script");
-          sc.src = "https://checkout.razorpay.com/v1/payment-button.js";
-          sc.setAttribute("data-payment_button_id", p.razorpay);
-          sc.async = true;
-          form.appendChild(sc);
-          form.addEventListener("click", function () { track("begin_checkout"); }, true);
-          actions.appendChild(form);
-        }
         var wa = el("a", "ask");
         wa.href = waLink("Hi, I'm interested in " + p.name + " (" + p.id + ") from " + shop.name + ".");
         wa.target = "_blank"; wa.rel = "noopener";
-        wa.setAttribute("aria-label", "Ask about " + p.name + " on WhatsApp");
+        wa.setAttribute("aria-label", "Buy " + p.name + " on WhatsApp");
         wa.appendChild(waIcon());
-        wa.appendChild(el("span", "lbl", p.razorpay ? "Ask" : "Buy on WhatsApp"));
+        wa.appendChild(el("span", "lbl", "Buy on WhatsApp"));
         wa.addEventListener("click", function () { track("whatsapp_click"); });
         actions.appendChild(wa);
         body.appendChild(actions);

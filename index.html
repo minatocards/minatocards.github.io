@@ -97,6 +97,10 @@
   .stage img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
   .card:hover .stage img { transform: scale(1.04); }
   .tag { position: absolute; top: 12px; left: 12px; font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; background: rgba(12,15,29,.78); color: #fff; backdrop-filter: blur(6px); }
+  .rarity { position: absolute; top: 12px; right: 12px; font-size: .74rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; color: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+  .rarity.r-rare { background: linear-gradient(135deg, #1fb8a6, #138a7c); }
+  .rarity.r-super-rare { background: linear-gradient(135deg, #b46cff, #6d3fd6); }
+  .rarity.r-limited-edition { background: linear-gradient(135deg, var(--gold-2), var(--gold)); color: #1a1205; }
   .save { position: absolute; top: 12px; right: 12px; font-size: .78rem; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: var(--sale); color: #fff; }
   .soldflag { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(244,241,234,.55); }
   .soldflag span { font-family: var(--display); font-weight: 800; font-size: 1.4rem; letter-spacing: .1em; text-transform: uppercase; padding: 8px 18px; border: 3px solid var(--text); border-radius: 10px; transform: rotate(-8deg); background: rgba(255,255,255,.8); }
@@ -239,7 +243,7 @@
   </div>
 </footer>
 
-<script src="products.js?v=7"></script>
+<script src="products.js?v=8"></script>
 <script>
   (function () {
     var shop = window.SHOP, items = window.PRODUCTS.filter(function (p) { return p.status !== "removed"; }); // "removed" hides an item entirely
@@ -265,7 +269,8 @@
     var FILTERS = [
       { key: "game",   label: "Game" },
       { key: "series", label: "Series" },
-      { key: "type",   label: "Type" }
+      { key: "type",   label: "Type" },
+      { key: "rarity", label: "Rarity" }
     ];
     var typeName = function (t) { return t === "Box" ? "Boxes" : t + "s"; };
 
@@ -313,6 +318,7 @@
       if (onSale && !sold) {
         stage.appendChild(el("span", "save", "-" + Math.round((1 - p.salePrice / p.listPrice) * 100) + "%"));
       }
+      if (p.rarity) stage.appendChild(el("span", "rarity r-" + p.rarity.toLowerCase().replace(/[^a-z]+/g, "-"), p.rarity));
       if (sold) { var f = el("div", "soldflag"); f.appendChild(el("span", null, "Sold")); stage.appendChild(f); }
       card.appendChild(stage);
 

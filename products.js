@@ -13,6 +13,7 @@
 // After editing this file, bump the ?v= number on products.js in index.html so browsers reload it.
 
 window.SHOP = {
+  showPrices: false, // Aseem asked 2026-12-21 to hide prices on the page; set true to show them again
   name: "Minato Cards",
   tagline: "Genuine factory-sealed packs, tins and boxes, plus single cards. Free shipping with tracking.",
   featured: ["MT1", "CAL", "BT2"], // product ids shown in the hero; first available ones are used if these sell

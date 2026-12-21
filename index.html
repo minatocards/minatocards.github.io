@@ -373,30 +373,41 @@
     });
 
     // Filter rows: one per field with more than one value; rows combine (AND).
+    // Only the first row starts with "All", which clears every row. In the other
+    // rows, pressing the chosen chip again unselects it.
     var active = {};
+    var allChips = [], allBtn = null;
     var filtersEl = document.getElementById("filters");
     var apply = function () {
       cards.forEach(function (card) {
         card.hidden = FILTERS.some(function (f) { return active[f.key] && card.dataset[f.key] !== active[f.key]; });
       });
+      var any = FILTERS.some(function (f) { return active[f.key]; });
+      allChips.forEach(function (c) { c.b.setAttribute("aria-pressed", active[c.key] === c.v ? "true" : "false"); });
+      if (allBtn) allBtn.setAttribute("aria-pressed", any ? "false" : "true");
     };
     FILTERS.forEach(function (f) {
       var values = [];
       items.forEach(function (p) { if (p[f.key] && values.indexOf(p[f.key]) < 0) values.push(p[f.key]); });
       if (values.length < 2) return;
       var row = el("div", "chips"); row.setAttribute("role", "group"); row.setAttribute("aria-label", "Filter by " + f.label.toLowerCase());
-      var chips = [null].concat(values).map(function (v) {
-        var n = v === null ? items.length : items.filter(function (p) { return p[f.key] === v; }).length;
-        var label = v === null ? "All" : (f.key === "type" ? typeName(v) : v);
-        var b = el("button", "chip", label); b.type = "button";
+      if (!allBtn) {
+        allBtn = el("button", "chip", "All"); allBtn.type = "button";
+        allBtn.appendChild(el("span", "n", String(items.length)));
+        allBtn.setAttribute("aria-pressed", "true");
+        allBtn.addEventListener("click", function () { active = {}; apply(); });
+        row.appendChild(allBtn);
+      }
+      values.forEach(function (v) {
+        var n = items.filter(function (p) { return p[f.key] === v; }).length;
+        var b = el("button", "chip", f.key === "type" ? typeName(v) : v); b.type = "button";
         b.appendChild(el("span", "n", String(n)));
-        b.setAttribute("aria-pressed", v === null ? "true" : "false");
+        b.setAttribute("aria-pressed", "false");
         b.addEventListener("click", function () {
-          chips.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-          active[f.key] = v; apply();
+          active[f.key] = active[f.key] === v ? null : v; apply();
         });
         row.appendChild(b);
-        return b;
+        allChips.push({ key: f.key, v: v, b: b });
       });
       filtersEl.appendChild(row);
     });

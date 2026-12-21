@@ -243,7 +243,7 @@
   </div>
 </footer>
 
-<script src="products.js?v=9"></script>
+<script src="products.js?v=10"></script>
 <script>
   (function () {
     var shop = window.SHOP, items = window.PRODUCTS.filter(function (p) { return p.status !== "removed"; }); // "removed" hides an item entirely
@@ -315,7 +315,7 @@
       var img = el("img"); img.src = p.image; img.alt = p.name; img.loading = "lazy";
       stage.appendChild(img);
       if (p.type) stage.appendChild(el("span", "tag", p.type));
-      if (onSale && !sold) {
+      if (shop.showPrices && onSale && !sold) {
         stage.appendChild(el("span", "save", "-" + Math.round((1 - p.salePrice / p.listPrice) * 100) + "%"));
       }
       if (p.rarity) stage.appendChild(el("span", "rarity r-" + p.rarity.toLowerCase().replace(/[^a-z]+/g, "-"), p.rarity));
@@ -339,7 +339,7 @@
       } else {
         price.appendChild(el("span", "now", rupees(p.listPrice)));
       }
-      body.appendChild(price);
+      if (shop.showPrices) body.appendChild(price); // prices hidden while SHOP.showPrices is false
 
       if (sold) {
         body.appendChild(el("span", "btn-off", "Sold out"));
